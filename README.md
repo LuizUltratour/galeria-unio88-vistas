@@ -12,6 +12,7 @@ Galeria de imagens (vistas do empreendimento por categoria) para injeção via s
 | Arquivo | URL |
 |---------|-----|
 | Galeria | `https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/unio88/galeria-vistas/index.html` |
+| Localização | `https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/unio88/galeria-vistas/localizacao.html` |
 | Script  | `https://skylineip.s3.sa-east-1.amazonaws.com/Tour+Virtual/unio88/galeria-vistas/inject.js` |
 
 **S3 path:** `s3://skylineip/Tour Virtual/unio88/galeria-vistas/`
@@ -25,6 +26,7 @@ Galeria de imagens (vistas do empreendimento por categoria) para injeção via s
 galeria/  (Unio88 / Vistas)
 ├── index.src.html          ← template do layout (editar aqui)
 ├── index.html              ← gerado por build_index.py (é o que sobe; auto-suficiente)
+├── localizacao.html        ← página separada com o mapa (URL do Google Maps no iframe)
 ├── build_index.py          ← lê assets/imagens/<CATEGORIA>/ e injeta categorias + catálogo no template
 ├── generate_thumbs.py      ← gera thumbs (900 px) e large (2560 px) a partir de assets/imagens
 ├── inject.js               ← loader leve para injeção no 3DVista
@@ -48,8 +50,6 @@ Cada subpasta de `assets/imagens/` é uma categoria. Ordem e rótulos ficam na l
 
 Paisagem · Clube Náutico · Encontros · Movimento · Wellness · Portaria
 
-Após as categorias, o menu tem o item **Localização**, que abre um popup com o mapa do Google Maps (URL em `MAP_URL` no `index.src.html`).
-
 Pastas novas aparecem automaticamente no fim (rótulo = nome da pasta). As imagens não têm título individual (todas as fotos de uma categoria retratam o mesmo local): na grade aparece só o nome do local, e apenas na visão "Todas"; no visualizador, o título é o local e o contador (ex.: `03 / 06`) indica a posição.
 
 ---
@@ -70,7 +70,7 @@ Pastas novas aparecem automaticamente no fim (rótulo = nome da pasta). As image
 ```powershell
 ./deploy.ps1             # sync completo (sem os originais de assets/imagens)
 ./deploy.ps1 -Originals  # inclui os originais (~130 MB)
-./deploy.ps1 -QuickHtml  # só index.html e inject.js
+./deploy.ps1 -QuickHtml  # só index.html, localizacao.html e inject.js
 ```
 
 Equivalente manual:
@@ -109,16 +109,16 @@ GaleriaImagens(1);
 // Fecha a galeria de imagens
 GaleriaImagens(0);
 
-// Abre direto o popup de Localização (mapa)
+// Abre a Localização (mapa), separada da galeria de imagens
 GaleriaLocalizacao(1);
 
-// Fecha o popup de Localização
+// Fecha a Localização
 GaleriaLocalizacao(0);
 ```
 
 O botão de fechar da galeria envia `postMessage({action:'closeGallery'})` ao 3DVista, que o `inject.js` já trata.
 
-**Localização:** `GaleriaLocalizacao(1)` abre a galeria já com o popup do mapa (`index.html#localizacao`). Nesse modo, fechar o mapa (botão ×, clique fora ou Esc) fecha a galeria inteira e volta ao tour. Dentro da galeria aberta por `GaleriaImagens(1)`, o mapa continua acessível pelo item **Localização** do menu.
+**Localização:** `GaleriaLocalizacao(1)` abre a página `localizacao.html` (mapa do Google Maps em tela cheia), **separada** da galeria de imagens — cada botão abre só a sua janela. O × (ou Esc) fecha e volta ao tour.
 
 No 3DVista: no botão/hotspot, adicione a ação de executar JavaScript (*Run JavaScript*) com `GaleriaLocalizacao(1);` (o loader do Passo 1 precisa estar no JavaScript global do projeto).
 

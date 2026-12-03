@@ -3,7 +3,7 @@
 
   Uso:
     ./deploy.ps1            # sync completo + cache-control no HTML/JS
-    ./deploy.ps1 -QuickHtml # atualiza só index.html e inject.js (rápido)
+    ./deploy.ps1 -QuickHtml # atualiza só index.html, localizacao.html e inject.js (rápido)
 
   Pré-requisitos: AWS CLI instalado e credenciais (aws configure, regiao sa-east-1).
   Os originais em assets/imagens (~130 MB, nao usados pela pagina) nao sobem; use -Originals para incluir.
@@ -27,6 +27,7 @@ function Copy-Html($file) {
 
 if ($QuickHtml) {
   Copy-Html 'index.html'
+  Copy-Html 'localizacao.html'
   Copy-Html 'inject.js'
 }
 else {
@@ -36,6 +37,7 @@ else {
   if (-not $Originals) { $ex += @('--exclude', 'assets/imagens/*') }
   aws s3 sync . "$Bucket/" @ex --delete
   Copy-Html 'index.html'
+  Copy-Html 'localizacao.html'
   Copy-Html 'inject.js'
 }
 

@@ -84,18 +84,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes rise{to{opacity:1;transform:none}}
 #empty{display:none;text-align:center;padding:80px 0;color:var(--ink-soft);font-family:var(--serif);font-size:24px}
 
-/* ── localização (popup do mapa) ── */
-.n-cat.loc{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
-.n-cat.loc .no{display:inline-flex;align-items:center;opacity:.8;color:var(--green)}
-#map{position:fixed;inset:0;z-index:60;background:rgba(16,36,45,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:4vh 4vw;opacity:0;transition:opacity .3s}
-#map.show{display:flex}
-#map.in{opacity:1}
-#map-box{width:min(1100px,100%);height:min(720px,100%);background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(16,36,45,.35);transform:translateY(14px);transition:transform .4s var(--ease)}
-#map.in #map-box{transform:none}
-#map-bar{display:flex;align-items:center;gap:16px;padding:14px 18px 14px 24px;border-bottom:1px solid var(--line)}
-#map-title{font-family:var(--serif);font-size:26px;font-weight:300;line-height:1.1;margin-right:auto}
-#map-frame{flex:1;width:100%;border:0;display:block;background:var(--panel)}
-
 /* ── lightbox ── */
 #lb{position:fixed;inset:0;z-index:50;background:rgba(255,255,255,.97);display:none;flex-direction:column;opacity:0;transition:opacity .35s}
 #lb.show{display:flex}
@@ -143,10 +131,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   #lb-main .ibtn.prev{grid-row:2;justify-self:end}
   #lb-main .ibtn.next{grid-row:2;justify-self:start}
   #lb-title{font-size:20px}
-  .chip.loc{border-color:var(--green);color:var(--green)}
-  #map{padding:0}
-  #map-box{width:100%;height:100%;border:0}
-  #map-title{font-size:22px}
   #lb-strip{display:none}
 }
 @media(max-width:520px){#grid{grid-template-columns:1fr}.tile.wide{grid-column:auto;aspect-ratio:4/3}}
@@ -176,16 +160,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div id="empty">Nenhuma imagem nesta categoria.</div>
     </div>
   </main>
-</div>
-
-<div id="map" role="dialog" aria-modal="true" aria-label="Localização">
-  <div id="map-box">
-    <div id="map-bar">
-      <div id="map-title">Localização</div>
-      <button class="ibtn close" id="map-close" aria-label="Fechar mapa"></button>
-    </div>
-    <iframe id="map-frame" title="Mapa de localização" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-  </div>
 </div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Visualizador de imagem">
@@ -235,13 +209,11 @@ function renderNav(){
   const mk=(cls,html,fn,active)=>{ const b=document.createElement('button'); b.className=cls+(active?' active':''); b.innerHTML=html; b.onclick=fn; return b; };
   nav.appendChild(mk('n-cat','<span class="no">00</span>Todas<span class="ct">'+ITEMS.length+'</span>',()=>select('all'),st.cat==='all'));
   CATS.forEach((c,ci)=>nav.appendChild(mk('n-cat','<span class="no">'+pad(ci+1)+'</span>'+c.label+'<span class="ct">'+count(c.id)+'</span>',()=>select(c.id),st.cat===c.id)));
-  nav.appendChild(mk('n-cat loc','<span class="no">'+PIN+'</span>Localização',openMap,false));
   // chips (mobile)
   const ch=$('chips'); ch.innerHTML='';
   const chip=(t,fn,a)=>{ const b=document.createElement('button'); b.className='chip'+(a?' active':''); b.textContent=t; b.onclick=fn; ch.appendChild(b); };
   chip('Todas',()=>select('all'),st.cat==='all');
   CATS.forEach(c=>chip(c.label,()=>select(c.id),st.cat===c.id));
-  chip('Localização',openMap,false); ch.lastChild.classList.add('loc');
 }
 
 function select(cat){ st.cat=cat; renderNav(); renderGrid(); $('scroller').scrollTop=0; }
@@ -266,17 +238,6 @@ function renderGrid(){
   });
   g.appendChild(frag);
 }
-
-// ── localização ──
-const MAP_URL='https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d4136.577571787887!2d-46.335790826660876!3d-22.977432618181297!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjLCsDU4JzQ0LjEiUyA0NsKwMjAnMDQuMiJX!5e1!3m2!1spt-BR!2sbr!4v1796301334770!5m2!1spt-BR!2sbr';
-const PIN='<svg width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 13s4.5-4.2 4.5-7.5a4.5 4.5 0 0 0-9 0C1.5 8.8 6 13 6 13z"/><circle cx="6" cy="5.5" r="1.6"/></svg>';
-const mapEl=$('map');
-function openMap(){ const f=$('map-frame'); if(!f.src) f.src=MAP_URL; mapEl.classList.add('show'); requestAnimationFrame(()=>mapEl.classList.add('in')); }
-// aberto direto pelo botão de localização (#localizacao): fechar o mapa fecha a galeria inteira
-const MAP_ONLY = location.hash==='#localizacao';
-function closeMap(){ if(MAP_ONLY && window.parent!==window){ closeGallery(); return; } mapEl.classList.remove('in'); setTimeout(()=>mapEl.classList.remove('show'),300); }
-$('map-close').onclick=closeMap;
-mapEl.addEventListener('click',e=>{ if(e.target===mapEl) closeMap(); });
 
 // ── lightbox ──
 const lb=$('lb'), img=$('lb-img'), view=$('lb-view');
@@ -320,7 +281,6 @@ view.addEventListener('pointerup',e=>{
   drag=null;
 });
 document.addEventListener('keydown',e=>{
-  if(mapEl.classList.contains('show')){ if(e.key==='Escape') closeMap(); return; }
   if(!lb.classList.contains('show')){ if(e.key==='Escape') closeGallery(); return; }
   if(e.key==='Escape') closeLb();
   else if(e.key==='ArrowRight') show(st.idx+1);
@@ -335,7 +295,6 @@ $('btn-close-top').onclick=closeGallery;
 if(window.parent===window){ $('btn-close-top').style.display='none'; }
 
 renderNav(); renderGrid();
-if(MAP_ONLY) openMap();
 </script>
 </body>
 </html>
