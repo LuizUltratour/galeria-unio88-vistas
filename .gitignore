@@ -1,0 +1,5 @@
+# Originais pesados — so no disco/S3; no git ficam thumbs/ e large/
+assets/imagens/
+*.pdf
+Thumbs.db
+__pycache__/
