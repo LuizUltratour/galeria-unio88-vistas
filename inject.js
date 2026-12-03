@@ -13,7 +13,7 @@
     d.head.appendChild(s);
   }
 
-  function _open() {
+  function _open(hash) {
     if (overlay) _close();
     _injectStyles();
 
@@ -22,7 +22,7 @@
     overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483646;animation:_gcIn 0.3s ease both;';
 
     var iframe = d.createElement('iframe');
-    iframe.src = GALLERY_URL;
+    iframe.src = GALLERY_URL + (hash || '');
     iframe.style.cssText = 'width:100%;height:100%;border:none;display:block;background:#FFFFFF;';
     iframe.setAttribute('allow', 'fullscreen');
 
@@ -46,5 +46,8 @@
 
   // GaleriaImagens(1) abre · GaleriaImagens(0) fecha
   w.GaleriaImagens = function (show) { if (show === 1) _open(); else _close(); };
+
+  // GaleriaLocalizacao(1) abre direto o popup do mapa · GaleriaLocalizacao(0) fecha
+  w.GaleriaLocalizacao = function (show) { if (show === 1) _open('#localizacao'); else _close(); };
 
 }(window, document));

@@ -272,7 +272,9 @@ const MAP_URL='https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d4136.577571
 const PIN='<svg width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 13s4.5-4.2 4.5-7.5a4.5 4.5 0 0 0-9 0C1.5 8.8 6 13 6 13z"/><circle cx="6" cy="5.5" r="1.6"/></svg>';
 const mapEl=$('map');
 function openMap(){ const f=$('map-frame'); if(!f.src) f.src=MAP_URL; mapEl.classList.add('show'); requestAnimationFrame(()=>mapEl.classList.add('in')); }
-function closeMap(){ mapEl.classList.remove('in'); setTimeout(()=>mapEl.classList.remove('show'),300); }
+// aberto direto pelo botão de localização (#localizacao): fechar o mapa fecha a galeria inteira
+const MAP_ONLY = location.hash==='#localizacao';
+function closeMap(){ if(MAP_ONLY && window.parent!==window){ closeGallery(); return; } mapEl.classList.remove('in'); setTimeout(()=>mapEl.classList.remove('show'),300); }
 $('map-close').onclick=closeMap;
 mapEl.addEventListener('click',e=>{ if(e.target===mapEl) closeMap(); });
 
@@ -333,6 +335,7 @@ $('btn-close-top').onclick=closeGallery;
 if(window.parent===window){ $('btn-close-top').style.display='none'; }
 
 renderNav(); renderGrid();
+if(MAP_ONLY) openMap();
 </script>
 </body>
 </html>

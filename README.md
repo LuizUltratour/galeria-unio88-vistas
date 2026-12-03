@@ -108,9 +108,19 @@ GaleriaImagens(1);
 
 // Fecha a galeria de imagens
 GaleriaImagens(0);
+
+// Abre direto o popup de Localização (mapa)
+GaleriaLocalizacao(1);
+
+// Fecha o popup de Localização
+GaleriaLocalizacao(0);
 ```
 
 O botão de fechar da galeria envia `postMessage({action:'closeGallery'})` ao 3DVista, que o `inject.js` já trata.
+
+**Localização:** `GaleriaLocalizacao(1)` abre a galeria já com o popup do mapa (`index.html#localizacao`). Nesse modo, fechar o mapa (botão ×, clique fora ou Esc) fecha a galeria inteira e volta ao tour. Dentro da galeria aberta por `GaleriaImagens(1)`, o mapa continua acessível pelo item **Localização** do menu.
+
+No 3DVista: no botão/hotspot, adicione a ação de executar JavaScript (*Run JavaScript*) com `GaleriaLocalizacao(1);` (o loader do Passo 1 precisa estar no JavaScript global do projeto).
 
 > Plantas, vídeos, 360° e diferenciais não fazem parte desta versão (os assets não existem no projeto atual); `GaleriaPlantas`, `AbrirGaleriaVideos`, `Galeria360` e `AbrirDiferenciais` foram removidos do `inject.js`.
 
