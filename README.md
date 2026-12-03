@@ -48,7 +48,7 @@ Cada subpasta de `assets/imagens/` é uma categoria. Ordem e rótulos ficam na l
 
 Paisagem · Clube Náutico · Encontros · Movimento · Wellness · Portaria
 
-Pastas novas aparecem automaticamente no fim (rótulo = nome da pasta). O título de cada imagem é `<Categoria> NN`.
+Pastas novas aparecem automaticamente no fim (rótulo = nome da pasta). As imagens não têm título individual (todas as fotos de uma categoria retratam o mesmo local): na grade aparece só o nome do local, e apenas na visão "Todas"; no visualizador, o título é o local e o contador (ex.: `03 / 06`) indica a posição.
 
 ---
 

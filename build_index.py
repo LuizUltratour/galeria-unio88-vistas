@@ -40,7 +40,7 @@ if __name__ == '__main__':
             if folder != fo: continue
             cid = slug(folder)
             cnt[cid] = cnt.get(cid, 0) + 1
-            it = [cid + '/' + slug(os.path.splitext(f)[0]), lab[cid] + ' ' + str(cnt[cid]).zfill(2), cid]
+            it = [cid + '/' + slug(os.path.splitext(f)[0]), cid]   # sem título: mesma categoria = mesmo local
             if cnt[cid] % 7 == 1: it.append(1)   # destaque "wide" a cada 7 itens
             items.append(it)
     html = open(os.path.join(BASE, 'index.src.html'), encoding='utf-8').read()
